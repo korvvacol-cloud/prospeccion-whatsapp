@@ -37,7 +37,7 @@ describe('renderTemplate', () => {
   })
   test('{demo} genera el enlace personalizado con negocio y ciudad', () => {
     const out = renderTemplate('Pruébala: {demo}', { nombre_negocio: 'Oral Studio', ciudad: 'Medellín' })
-    expect(out).toBe('Pruébala: https://korva-sistema-clinicas.vercel.app/?c=Oral+Studio&ciudad=Medell%C3%ADn')
+    expect(out).toBe('Pruébala: https://dentaflow-clinicas.vercel.app/?c=Oral+Studio&ciudad=Medell%C3%ADn')
   })
 
   test('sin nombre de contacto deja un saludo limpio', () => {

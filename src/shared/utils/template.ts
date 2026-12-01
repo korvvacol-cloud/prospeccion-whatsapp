@@ -6,7 +6,7 @@ export interface TemplateContext {
 }
 
 /** Demo pública de KORVA que se personaliza con ?c=negocio&ciudad=… */
-export const DEMO_BASE_URL = process.env.NEXT_PUBLIC_DEMO_URL ?? 'https://korva-sistema-clinicas.vercel.app'
+export const DEMO_BASE_URL = process.env.NEXT_PUBLIC_DEMO_URL ?? 'https://dentaflow-clinicas.vercel.app'
 
 /** Enlace a la demo con el nombre y la ciudad del prospecto */
 export function demoUrl(ctx: Pick<TemplateContext, 'nombre_negocio' | 'ciudad'>): string {
