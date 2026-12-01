@@ -10,20 +10,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Marca KORVA (sistema para clínicas, /sistema)
-        korva: {
-          olive: '#333a25',
-          olive9: '#232816',
-          olive7: '#4a5436',
-          olive5: '#6b7752',
-          cream: '#fbf9f3',
-          cream2: '#f1eee3',
-          cream3: '#e4dfcf',
-          ink: '#1d2114',
-          muted: '#5f6650',
-          lime: '#c6e05a',
-          lime7: '#9fb83a',
-          coral: '#e2674a',
+        // DentaFlow (demo para clínicas dentales, /sistema)
+        dent: {
+          navy: '#0b2545',
+          navy9: '#061a33',
+          navy7: '#13406f',
+          blue: '#1f6fd6',
+          bg: '#f4f8fd',
+          bg2: '#e9f2fc',
+          line: '#d7e5f5',
+          ink: '#0d1b2e',
+          muted: '#5a6b84',
+          accent: '#38bdf8',
+          accent7: '#0ea5e9',
+          coral: '#f0616d',
         },
         // Fondos negros
         background: {
@@ -52,6 +52,16 @@ module.exports = {
           secondary: '#404040',
           accent: '#00D9FF',
         },
+      },
+      keyframes: {
+        'fade-up': { '0%': { opacity: '0', transform: 'translateY(8px)' }, '100%': { opacity: '1', transform: 'none' } },
+        shimmer: { '0%': { backgroundPosition: '-200% 0' }, '100%': { backgroundPosition: '200% 0' } },
+        float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' } },
+      },
+      animation: {
+        'fade-up': 'fade-up .45s cubic-bezier(.2,.8,.2,1) both',
+        shimmer: 'shimmer 2.2s linear infinite',
+        float: 'float 4s ease-in-out infinite',
       },
       fontFamily: {
         display: ['var(--font-manrope)', 'Inter', 'system-ui', 'sans-serif'],

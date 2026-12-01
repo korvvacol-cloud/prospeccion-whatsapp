@@ -1,4 +1,4 @@
-/** Esquemas del sistema KORVA (demo). Definen la forma del análisis y del informe. */
+/** Esquemas de la demo DentaFlow. Definen la forma del análisis y del informe. */
 import { z } from 'zod/v4'
 
 // ---------------------------------------------------------------- Entradas

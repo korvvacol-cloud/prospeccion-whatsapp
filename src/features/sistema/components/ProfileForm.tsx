@@ -32,31 +32,31 @@ export function ProfileForm({ onSaved }: { onSaved: () => void }) {
     <div className="mx-auto max-w-3xl p-4 md:p-6">
       <Card className="p-6">
         <h2 className="font-display text-xl font-extrabold">Tu clínica</h2>
-        <p className="mt-1 text-sm text-korva-muted">La IA usa esta información para responder como tu equipo y para calcular el valor de cada paciente.</p>
+        <p className="mt-1 text-sm text-dent-muted">La IA usa esta información para responder como tu equipo y para calcular el valor de cada paciente.</p>
         <form onSubmit={guardar} className="mt-5 space-y-4">
           {CAMPOS.map((c) => (
             <label key={c.key} className="block space-y-1">
               <span className="text-sm font-semibold">{c.label}</span>
               {c.rows ? (
                 <textarea rows={c.rows} maxLength={c.max} value={form[c.key]} onChange={(e) => set(c.key, e.target.value)}
-                  className="w-full rounded-lg border border-korva-cream3 bg-korva-cream p-3 text-sm outline-none focus:border-korva-olive5" />
+                  className="w-full rounded-lg border border-dent-line bg-dent-bg p-3 text-sm outline-none focus:border-dent-blue" />
               ) : (
                 <input maxLength={c.max} value={form[c.key]} onChange={(e) => set(c.key, e.target.value)}
-                  className="w-full rounded-lg border border-korva-cream3 bg-korva-cream px-3 py-2 text-sm outline-none focus:border-korva-olive5" />
+                  className="w-full rounded-lg border border-dent-line bg-dent-bg px-3 py-2 text-sm outline-none focus:border-dent-blue" />
               )}
-              {c.hint && <span className="text-xs text-korva-muted">{c.hint}</span>}
+              {c.hint && <span className="text-xs text-dent-muted">{c.hint}</span>}
             </label>
           ))}
           <label className="block space-y-1">
             <span className="text-sm font-semibold">Tono con los pacientes</span>
             <select value={form.tono} onChange={(e) => set('tono', e.target.value)}
-              className="w-full rounded-lg border border-korva-cream3 bg-korva-cream px-3 py-2 text-sm">
+              className="w-full rounded-lg border border-dent-line bg-dent-bg px-3 py-2 text-sm">
               <option value="cercano">Cercano y cálido</option>
               <option value="profesional">Profesional</option>
               <option value="premium">Premium / exclusivo</option>
             </select>
           </label>
-          {error && <p className="text-sm text-korva-coral">{error}</p>}
+          {error && <p className="text-sm text-dent-coral">{error}</p>}
           <div className="flex flex-wrap gap-2 pt-2">
             <KButton type="submit">Guardar y volver a la bandeja</KButton>
             <KButton variant="ghost" onClick={() => { if (window.confirm('¿Borrar todas las conversaciones de prueba?')) reiniciar() }}>

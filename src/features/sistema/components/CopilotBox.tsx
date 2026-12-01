@@ -12,18 +12,20 @@ const PASOS = ['Leyendo el mensaje', 'Segmentando al paciente', 'Calculando prob
 function Pensando({ texto }: { texto?: string }) {
   const [paso, setPaso] = useState(0)
   useEffect(() => {
-    const t = setInterval(() => setPaso((p) => Math.min(p + 1, PASOS.length - 1)), 1600)
+    // El análisis de la demo dura ~2,6 s: se muestran los 5 pasos en ese tiempo
+    const t = setInterval(() => setPaso((p) => Math.min(p + 1, PASOS.length - 1)), 520)
     return () => clearInterval(t)
   }, [])
   return (
-    <div className="flex items-center gap-3 rounded-xl bg-korva-olive p-4 text-korva-cream">
-      <Bot size={20} className="shrink-0 animate-pulse text-korva-lime" />
-      <div className="min-w-0">
+    <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl bg-gradient-to-r from-dent-navy via-dent-navy7 to-dent-blue p-4 text-white shadow-lg shadow-blue-900/20">
+      <span className="pointer-events-none absolute inset-0 animate-shimmer bg-[linear-gradient(110deg,transparent_30%,rgba(255,255,255,.12)_50%,transparent_70%)] bg-[length:200%_100%]" />
+      <span className="relative grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10"><Bot size={19} className="animate-pulse text-dent-accent" /></span>
+      <div className="relative min-w-0">
         <p className="text-sm font-semibold">{texto ?? PASOS[paso]}…</p>
         {!texto && (
           <div className="mt-2 flex gap-1">
             {PASOS.map((p, i) => (
-              <span key={p} className={`h-1 w-8 rounded-full ${i <= paso ? 'bg-korva-lime' : 'bg-white/20'}`} />
+              <span key={p} className={`h-1 w-8 rounded-full transition-colors duration-300 ${i <= paso ? 'bg-dent-accent' : 'bg-white/20'}`} />
             ))}
           </div>
         )}
@@ -44,8 +46,8 @@ export function CopilotBox({ conv }: { conv: Conversacion }) {
 
   if (conv.estado === 'error') {
     return (
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-korva-coral/40 bg-korva-coral/5 p-3 text-sm">
-        <span className="flex-1 text-korva-coral">{conv.error}</span>
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dent-coral/40 bg-dent-coral/5 p-3 text-sm">
+        <span className="flex-1 text-dent-coral">{conv.error}</span>
         <KButton variant="ghost" onClick={() => (esperandoPaciente ? simularRespuesta(conv.id) : analizar(conv.id))}>
           <RefreshCw size={14} /> Reintentar
         </KButton>
@@ -55,8 +57,8 @@ export function CopilotBox({ conv }: { conv: Conversacion }) {
 
   if (esperandoPaciente) {
     return (
-      <div className="flex flex-wrap items-center gap-3 rounded-xl bg-korva-cream2 p-3 text-sm text-korva-muted">
-        <Check size={16} className="text-korva-lime7" />
+      <div className="flex flex-wrap items-center gap-3 rounded-xl bg-dent-bg2 p-3 text-sm text-dent-muted">
+        <Check size={16} className="text-dent-accent7" />
         <span className="flex-1">
           {ultimo.via === 'ia' && modoAutomatico ? 'La IA respondió automáticamente.' : 'Respuesta enviada.'} Esperando al paciente.
         </span>
@@ -70,12 +72,12 @@ export function CopilotBox({ conv }: { conv: Conversacion }) {
   if (!conv.analisis) return null
 
   return (
-    <div className="space-y-2 rounded-xl border-2 border-korva-lime bg-white p-3 shadow-sm">
+    <div className="animate-fade-up space-y-2 rounded-2xl bg-white p-3 shadow-[0_10px_30px_-14px_rgba(31,111,214,.55)] ring-2 ring-dent-accent/60">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="inline-flex items-center gap-1 rounded-full bg-korva-olive px-2 py-0.5 font-semibold text-korva-lime">
+        <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-dent-accent to-dent-blue px-2.5 py-0.5 font-semibold text-white">
           <Bot size={12} /> Respuesta sugerida
         </span>
-        <span className="text-korva-muted">Objetivo: {conv.analisis.respuesta.objetivo}</span>
+        <span className="text-dent-muted">Objetivo: {conv.analisis.respuesta.objetivo}</span>
       </div>
       <textarea
         aria-label="Respuesta para el paciente"
@@ -83,9 +85,9 @@ export function CopilotBox({ conv }: { conv: Conversacion }) {
         onChange={(e) => actualizar(conv.id, { borrador: e.target.value })}
         rows={4}
         maxLength={1200}
-        className="w-full resize-y rounded-lg border border-korva-cream3 bg-korva-cream p-3 text-sm text-korva-ink outline-none focus:border-korva-olive5"
+        className="w-full resize-y rounded-xl border border-dent-line bg-dent-bg p-3 text-sm leading-relaxed text-dent-ink outline-none transition focus:border-dent-accent focus:ring-4 focus:ring-dent-accent/15"
       />
-      <p className="text-[11px] text-korva-muted">Técnica: {conv.analisis.respuesta.tecnica}</p>
+      <p className="text-[11px] text-dent-muted">Técnica: {conv.analisis.respuesta.tecnica}</p>
       <div className="flex flex-wrap gap-2">
         <KButton variant="lime" onClick={() => enviar(conv.id, conv.borrador)} disabled={!conv.borrador.trim()}>
           <Send size={15} /> Aprobar y enviar

@@ -95,7 +95,7 @@ export const useWorkspace = create<WorkspaceState>()(
       reiniciar: () => set({ conversaciones: [], seleccion: null, informe: null, informeAt: null }),
     }),
     {
-      name: 'korva-sistema-v1',
+      name: 'dentaflow-demo-v1',
       // Una conversación que quedó "analizando" al cerrar la pestaña no debe quedar bloqueada
       onRehydrateStorage: () => (state) => {
         state?.conversaciones.forEach((c) => {
