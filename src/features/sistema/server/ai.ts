@@ -75,6 +75,8 @@ async function structured<S extends z.ZodType>(
 }
 
 function describeError(error: unknown): { status: number; message: string } {
+  // Registro para diagnóstico: estado y mensaje del gateway (nunca credenciales)
+  if (error instanceof Anthropic.APIError) console.error(`[sistema/ia] ${error.status} ${error.message}`)
   if (error instanceof Anthropic.RateLimitError) {
     return { status: 429, message: 'Hay mucha demanda en este momento. Espera unos segundos y reintenta.' }
   }
