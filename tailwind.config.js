@@ -10,6 +10,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // Marca KORVA (sistema para clínicas, /sistema)
+        korva: {
+          olive: '#333a25',
+          olive9: '#232816',
+          olive7: '#4a5436',
+          olive5: '#6b7752',
+          cream: '#fbf9f3',
+          cream2: '#f1eee3',
+          cream3: '#e4dfcf',
+          ink: '#1d2114',
+          muted: '#5f6650',
+          lime: '#c6e05a',
+          lime7: '#9fb83a',
+          coral: '#e2674a',
+        },
         // Fondos negros
         background: {
           DEFAULT: '#0a0a0a',
@@ -37,6 +52,9 @@ module.exports = {
           secondary: '#404040',
           accent: '#00D9FF',
         },
+      },
+      fontFamily: {
+        display: ['var(--font-manrope)', 'Inter', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-vivid': 'linear-gradient(135deg, #00D9FF 0%, #FF006E 100%)',
