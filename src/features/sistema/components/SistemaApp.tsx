@@ -117,6 +117,10 @@ export function SistemaApp() {
         <ModoToggle />
       </header>
 
+      <p className="bg-korva-lime/30 px-4 py-1.5 text-center text-[11px] text-korva-olive">
+        Versión demo gratuita. La versión contratada se conecta a tu WhatsApp y usa IA entrenada con los datos de tu clínica.
+      </p>
+
       {!perfilConfigurado && tab === 'bandeja' && (
         <button type="button" onClick={() => setTab('clinica')} className="bg-korva-olive px-4 py-2 text-left text-xs text-korva-cream">
           Las respuestas usan precios y horarios de ejemplo. <b className="text-korva-lime underline">Configura tu clínica</b> para que la IA hable con tus datos reales.

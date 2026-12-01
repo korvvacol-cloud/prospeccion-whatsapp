@@ -1,32 +1,31 @@
 'use client'
 
+/**
+ * Demo sin costo: todo el "cerebro" corre en el navegador con el motor de
+ * demostración. La pausa simula el tiempo de análisis para que se vea el proceso.
+ */
+import { analyzeLocally } from '../engine/analyze'
+import { nextPatientMessage } from '../engine/patient'
+import { buildReport } from '../engine/report'
+import type { Conversacion } from '../store/workspace-store'
 import type { Analysis, BusinessReport, ChatMessageInput, ClinicProfile } from '../types/schemas'
+import { computeBusinessMetrics } from '../utils/metrics'
 
-async function post<T>(path: string, body: unknown): Promise<T> {
-  const response = await fetch(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  })
-  const data = (await response.json().catch(() => null)) as (T & { error?: { message?: string } }) | null
-  if (!response.ok) throw new Error(data?.error?.message ?? `Error ${response.status}`)
-  return data as T
-}
-
-/** Solo los últimos 30 mensajes viajan a la IA */
-const recent = (m: ChatMessageInput[]) => m.slice(-30)
+const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 export const sistemaApi = {
-  analizar: (perfil: ClinicProfile, paciente: string, mensajes: ChatMessageInput[]) =>
-    post<{ analisis: Analysis }>('/api/sistema/analizar', { perfil, paciente, mensajes: recent(mensajes) }).then(
-      (r) => r.analisis
-    ),
+  async analizar(perfil: ClinicProfile, paciente: string, mensajes: ChatMessageInput[]): Promise<Analysis> {
+    await pausa(2600)
+    return analyzeLocally(perfil, paciente, mensajes)
+  },
 
-  simularPaciente: (perfil: ClinicProfile, persona: string, mensajes: ChatMessageInput[]) =>
-    post<{ mensaje: string }>('/api/sistema/paciente', { perfil, persona, mensajes: recent(mensajes) }).then(
-      (r) => r.mensaje
-    ),
+  async simularPaciente(paciente: string, mensajes: ChatMessageInput[]): Promise<string> {
+    await pausa(1400)
+    return nextPatientMessage(paciente, mensajes)
+  },
 
-  informe: (perfil: ClinicProfile, metricas: Record<string, number | string>, casos: unknown[]) =>
-    post<{ informe: BusinessReport }>('/api/sistema/informe', { perfil, metricas, casos }).then((r) => r.informe),
+  async informe(perfil: ClinicProfile, conversaciones: Conversacion[]): Promise<BusinessReport> {
+    await pausa(2200)
+    return buildReport(perfil, computeBusinessMetrics(conversaciones))
+  },
 }

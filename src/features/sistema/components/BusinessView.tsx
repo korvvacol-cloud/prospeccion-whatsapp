@@ -41,10 +41,7 @@ function Informe() {
   const generar = async () => {
     setEstado('cargando')
     try {
-      const m = computeBusinessMetrics(conversaciones)
-      const metricas = { conversaciones: m.conversaciones, calientes: m.calientes, tibios: m.tibios, frios: m.frios, urgencias: m.urgencias, agendados: m.agendados, valor_potencial_cop: m.valorPotencial, valor_pronosticado_cop: m.valorPronosticado, puntaje_promedio: m.puntajePromedio }
-      const casos = analizadas.slice(0, 40).map((c) => ({ resumen: c.analisis!.resumen.slice(0, 400), tratamiento: c.analisis!.tratamiento.slice(0, 80), temperatura: c.analisis!.temperatura, etapa: c.analisis!.etapa, objeciones: c.analisis!.objeciones.slice(0, 6).map((o) => o.slice(0, 120)), valor: c.analisis!.valor_estimado_cop }))
-      setInforme(await sistemaApi.informe(perfil, metricas, casos))
+      setInforme(await sistemaApi.informe(perfil, conversaciones))
       setEstado('idle')
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Error')
@@ -55,7 +52,7 @@ function Informe() {
   return (
     <Card className="p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-display text-lg font-extrabold"><Brain size={20} className="text-korva-olive5" /> Informe estratégico de la IA</h2>
+        <h2 className="flex items-center gap-2 font-display text-lg font-extrabold"><Brain size={20} className="text-korva-olive5" /> Informe estratégico</h2>
         <KButton onClick={generar} disabled={analizadas.length < 2 || estado === 'cargando'}>
           {estado === 'cargando' ? <><Loader2 size={15} className="animate-spin" /> Analizando el negocio…</> : informe ? 'Actualizar informe' : 'Generar informe'}
         </KButton>

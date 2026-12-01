@@ -60,11 +60,9 @@ export function CopilotBox({ conv }: { conv: Conversacion }) {
         <span className="flex-1">
           {ultimo.via === 'ia' && modoAutomatico ? 'La IA respondió automáticamente.' : 'Respuesta enviada.'} Esperando al paciente.
         </span>
-        {conv.persona && (
-          <KButton variant="primary" onClick={() => simularRespuesta(conv.id)}>
-            <MessageCircleReply size={16} /> Simular respuesta del paciente
-          </KButton>
-        )}
+        <KButton variant="primary" onClick={() => simularRespuesta(conv.id)}>
+          <MessageCircleReply size={16} /> Simular respuesta del paciente
+        </KButton>
       </div>
     )
   }
@@ -75,7 +73,7 @@ export function CopilotBox({ conv }: { conv: Conversacion }) {
     <div className="space-y-2 rounded-xl border-2 border-korva-lime bg-white p-3 shadow-sm">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="inline-flex items-center gap-1 rounded-full bg-korva-olive px-2 py-0.5 font-semibold text-korva-lime">
-          <Bot size={12} /> Respuesta sugerida por la IA
+          <Bot size={12} /> Respuesta sugerida
         </span>
         <span className="text-korva-muted">Objetivo: {conv.analisis.respuesta.objetivo}</span>
       </div>

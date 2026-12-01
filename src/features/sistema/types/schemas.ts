@@ -1,7 +1,4 @@
-/**
- * Esquemas del sistema KORVA (beta). Se usa zod/v4 porque el helper de
- * salidas estructuradas del SDK de Anthropic lo requiere.
- */
+/** Esquemas del sistema KORVA (demo). Definen la forma del análisis y del informe. */
 import { z } from 'zod/v4'
 
 // ---------------------------------------------------------------- Entradas
@@ -22,34 +19,8 @@ export const chatMessageSchema = z.object({
 })
 export type ChatMessageInput = z.infer<typeof chatMessageSchema>
 
-export const analyzeRequestSchema = z.object({
-  perfil: clinicProfileSchema,
-  paciente: z.string().trim().max(60),
-  mensajes: z.array(chatMessageSchema).min(1).max(30),
-})
 
-export const patientRequestSchema = z.object({
-  perfil: clinicProfileSchema,
-  persona: z.string().trim().max(400),
-  mensajes: z.array(chatMessageSchema).min(1).max(30),
-})
 
-export const reportRequestSchema = z.object({
-  perfil: clinicProfileSchema,
-  metricas: z.record(z.string(), z.union([z.number(), z.string()])),
-  casos: z
-    .array(
-      z.object({
-        resumen: z.string().max(400),
-        tratamiento: z.string().max(80),
-        temperatura: z.string().max(20),
-        etapa: z.string().max(30),
-        objeciones: z.array(z.string().max(120)).max(6),
-        valor: z.number(),
-      })
-    )
-    .max(40),
-})
 
 // ---------------------------------------------------------------- Salidas de la IA
 export const analysisSchema = z.object({
@@ -89,9 +60,6 @@ export const analysisSchema = z.object({
 })
 export type Analysis = z.infer<typeof analysisSchema>
 
-export const patientTurnSchema = z.object({
-  mensaje: z.string().describe('Siguiente mensaje del paciente'),
-})
 
 export const reportSchema = z.object({
   diagnostico: z.string(),

@@ -80,8 +80,7 @@ export function useCiclo() {
       if (!conv) return
       actualizar(id, { estado: 'simulando', error: null })
       try {
-        const persona = conv.persona ?? 'Paciente colombiano interesado en un tratamiento dental, con dudas normales de precio y tiempo.'
-        const texto = await sistemaApi.simularPaciente(useWorkspace.getState().perfil, persona, toInput(conv))
+        const texto = await sistemaApi.simularPaciente(conv.paciente, toInput(conv))
         actualizar(id, { estado: 'idle' })
         await recibir(id, texto)
       } catch (error) {

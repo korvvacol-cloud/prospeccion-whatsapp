@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from 'next/server'
  * Con APP_MODE=sistema (proyecto público para clínicas) solo se sirve el
  * sistema KORVA: cualquier otra ruta (el CRM interno) redirige a /sistema.
  */
-const ALLOWED = ['/sistema', '/api/sistema', '/korva-logotipo.png', '/favicon.ico']
+const ALLOWED = ['/sistema', '/korva-logotipo.png', '/favicon.ico']
 
 export function middleware(request: NextRequest) {
   if (process.env.APP_MODE !== 'sistema') return NextResponse.next()
