@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Conversión para Clínicas · KORVA</title>
+  <meta name="description" content="Demo interactiva: asistente de WhatsApp 24/7, inteligencia del negocio y motor de conversión para clínicas odontológicas." />
+  <meta property="og:title" content="Tu clínica respondiendo en segundos, 24/7 · Demo KORVA" />
+  <meta property="og:description" content="Prueba cómo un sistema responde, analiza y convierte más pacientes para tu clínica." />
+  <meta name="theme-color" content="#333A25" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra superior -->
+  <header class="topbar">
+    <a class="logo logo--dark" href="#inicio" aria-label="KORVA"><img src="assets/korva-logotipo.png" alt="KORVA" /></a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#responde">Responde</a>
+      <a href="#analiza">Analiza</a>
+      <a href="#convierte">Convierte</a>
+    </nav>
+    <a class="btn btn--primary btn--sm js-cta" href="#">Lo quiero</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero__inner">
+      <p class="chip chip--light reveal">Demo preparada para <strong class="js-clinic">tu clínica</strong></p>
+      <h1 class="reveal"><span class="js-clinic-title">Tu clínica</span> respondiendo en <span class="hl">3 segundos</span>, 24/7, y convirtiendo más pacientes.</h1>
+      <p class="lead reveal">Un sistema que contesta cada mensaje de WhatsApp, entiende tu negocio con datos y hace seguimiento hasta que el paciente agenda. Pruébalo tú mismo aquí abajo.</p>
+      <div class="hero__actions reveal">
+        <a class="btn btn--lime" href="#responde">Probar el asistente</a>
+        <a class="btn btn--ghost" href="#convierte">Calcular mis ingresos</a>
+      </div>
+      <div class="pillars">
+        <a class="pillar reveal" href="#responde"><span class="pillar__n">01</span><h3>Responde</h3><p>Contesta, califica y agenda por WhatsApp a cualquier hora.</p></a>
+        <a class="pillar reveal" href="#analiza"><span class="pillar__n">02</span><h3>Analiza</h3><p>Sabe qué canal, tratamiento y horario te trae más dinero.</p></a>
+        <a class="pillar reveal" href="#convierte"><span class="pillar__n">03</span><h3>Convierte</h3><p>Seguimiento automático para que ningún paciente se enfríe.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Módulo 1: asistente -->
+  <section class="section" id="responde">
+    <div class="section__head">
+      <p class="eyebrow">01 · Asistente de WhatsApp</p>
+      <h2>Escríbele como si fueras un paciente</h2>
+      <p class="muted">Responde al instante, resuelve dudas de tratamientos y precios, y deja la cita agendada. Usa los botones o escribe lo que quieras.</p>
+    </div>
+
+    <div class="assistant">
+      <div class="phone" aria-label="Simulación de chat de WhatsApp">
+        <div class="phone__bar">
+          <div class="avatar js-clinic-initial">C</div>
+          <div><p class="phone__name js-clinic">Tu clínica</p><p class="phone__status js-status">en línea</p></div>
+        </div>
+        <div class="chat js-chat" role="log" aria-live="polite"></div>
+        <div class="quick js-quick"></div>
+        <form class="composer js-composer" autocomplete="off">
+          <input class="js-input" type="text" maxlength="200" placeholder="Escribe un mensaje…" aria-label="Escribe un mensaje" />
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </div>
+
+      <aside class="panel" aria-label="Lo que el sistema registra">
+        <p class="panel__title">Lo que ve tu equipo</p>
+        <dl class="panel__stats">
+          <div><dt>Tiempo de respuesta</dt><dd class="js-rt">—</dd></div>
+          <div><dt>Interés detectado</dt><dd class="js-interest">—</dd></div>
+          <div><dt>Intención de compra</dt><dd><span class="meter"><span class="meter__fill js-intent"></span></span></dd></div>
+        </dl>
+        <ul class="events js-events"><li class="events__empty">Escribe en el chat y mira cómo el sistema trabaja en segundo plano.</li></ul>
+        <button class="btn btn--ghost-dark btn--sm js-reset" type="button">Reiniciar conversación</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Módulo 2: inteligencia -->
+  <section class="section section--tint" id="analiza">
+    <div class="section__head">
+      <p class="eyebrow">02 · Inteligencia del negocio</p>
+      <h2>Tus números, claros y en tiempo real</h2>
+      <p class="muted">De dónde vienen tus pacientes, qué tratamiento deja más, en qué hora te escriben y dónde se pierden. <span class="tag">Datos de ejemplo</span></p>
+      <div class="segmented js-period" role="tablist" aria-label="Periodo">
+        <button role="tab" data-days="7">7 días</button>
+        <button role="tab" data-days="30" aria-selected="true">30 días</button>
+        <button role="tab" data-days="90">90 días</button>
+      </div>
+    </div>
+
+    <div class="kpis js-kpis"></div>
+
+    <div class="grid2">
+      <article class="card">
+        <h3>Embudo de pacientes</h3>
+        <div class="funnel js-funnel"></div>
+      </article>
+      <article class="card">
+        <h3>Ingresos por tratamiento</h3>
+        <div class="bars js-revenue"></div>
+      </article>
+      <article class="card">
+        <h3>¿De dónde llegan?</h3>
+        <div class="donut-wrap"><svg class="donut js-donut" viewBox="0 0 42 42" aria-hidden="true"></svg><ul class="legend js-legend"></ul></div>
+      </article>
+      <article class="card">
+        <h3>¿Cuándo te escriben?</h3>
+        <div class="heat js-heat" aria-label="Mapa de calor de mensajes por día y hora"></div>
+        <p class="small muted js-heat-note"></p>
+      </article>
+    </div>
+
+    <div class="insights js-insights"></div>
+  </section>
+
+  <!-- Módulo 3: conversión -->
+  <section class="section" id="convierte">
+    <div class="section__head">
+      <p class="eyebrow">03 · Motor de conversión</p>
+      <h2>¿Cuánto más podría facturar <span class="js-clinic">tu clínica</span>?</h2>
+      <p class="muted">Mueve los valores con los números reales de tu clínica.</p>
+    </div>
+
+    <div class="calc">
+      <form class="calc__inputs js-calc">
+        <label>Mensajes que recibes al mes <output class="js-out-leads"></output>
+          <input type="range" name="leads" min="50" max="2000" step="10" value="300" /></label>
+        <label>De ellos, ¿cuántos agendan hoy? <output class="js-out-rate"></output>
+          <input type="range" name="rate" min="3" max="50" step="1" value="15" /></label>
+        <label>Agendados que inician tratamiento <output class="js-out-close"></output>
+          <input type="range" name="close" min="10" max="90" step="5" value="45" /></label>
+        <label>Valor promedio de un tratamiento <output class="js-out-ticket"></output>
+          <input type="range" name="ticket" min="300000" max="20000000" step="100000" value="3500000" /></label>
+        <label>Mejora esperada en agendamiento <output class="js-out-uplift"></output>
+          <input type="range" name="uplift" min="5" max="60" step="5" value="25" /></label>
+        <p class="small muted">Supuesto ajustable: responder al instante y hacer seguimiento automático sube el porcentaje de pacientes que agendan.</p>
+      </form>
+      <div class="calc__result">
+        <p class="small">Con el sistema, cada mes:</p>
+        <p class="big js-extra-patients">+0</p><p class="small">pacientes más en tratamiento</p>
+        <hr />
+        <p class="big big--lime js-extra-month">$0</p><p class="small">ingresos adicionales al mes</p>
+        <p class="year js-extra-year"></p>
+        <a class="btn btn--lime js-cta" href="#">Quiero esto en mi clínica</a>
+      </div>
+    </div>
+
+    <div class="followup">
+      <h3>Seguimiento automático: nadie se queda sin respuesta</h3>
+      <ol class="timeline js-timeline"></ol>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section class="section section--olive">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--light">Implementación</p>
+      <h2>Listo en días, sin cambiar tu número</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span>1</span><h3>Conectamos tu WhatsApp</h3><p>Sigues usando la app en tu celular. Lo que contestes también queda registrado.</p></div>
+      <div class="step reveal"><span>2</span><h3>Entrenamos al asistente</h3><p>Con tus tratamientos, precios, horarios y tu forma de hablar con los pacientes.</p></div>
+      <div class="step reveal"><span>3</span><h3>Empieza a convertir</h3><p>Responde, agenda, recuerda y te muestra los números de tu clínica.</p></div>
+    </div>
+    <div class="final reveal">
+      <h2>¿Lo quieres en <span class="js-clinic">tu clínica</span>?</h2>
+      <a class="btn btn--lime btn--lg js-cta" href="#">Hablar con KORVA por WhatsApp</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a class="logo logo--light" href="#inicio" aria-label="KORVA"><img src="assets/korva-logotipo.png" alt="KORVA" /></a>
+    <p class="small">Demo interactiva. Las conversaciones y cifras son de ejemplo.</p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/personalize.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/conversion.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
