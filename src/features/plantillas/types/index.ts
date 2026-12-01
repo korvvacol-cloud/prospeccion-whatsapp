@@ -32,4 +32,5 @@ export const VARIABLES_PLANTILLA = [
   { clave: '{negocio}', descripcion: 'Nombre del negocio' },
   { clave: '{ciudad}', descripcion: 'Ciudad' },
   { clave: '{sector}', descripcion: 'Sector / rubro' },
+  { clave: '{demo}', descripcion: 'Enlace a la demo personalizada para este negocio' },
 ] as const
